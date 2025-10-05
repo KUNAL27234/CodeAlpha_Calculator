@@ -9,13 +9,17 @@ function updateDisplay() {
 function calculate() {
   try {
     currentInput = eval(
-      currentInput.replace(/×/g, "*").replace(/÷/g, "/")
+      currentInput
+        .replace(/×/g, "*")
+        .replace(/÷/g, "/")
+        .replace(/−/g, "-") 
     ).toString();
   } catch {
     currentInput = "Error";
   }
   updateDisplay();
 }
+
 
 buttons.forEach(button => {
   button.addEventListener("click", () => {
@@ -40,7 +44,7 @@ buttons.forEach(button => {
   });
 });
 
-// Keyboard Support
+
 document.addEventListener("keydown", (e) => {
   if (/[0-9.]/.test(e.key)) {
     if (currentInput === "0" || currentInput === "Error") {
